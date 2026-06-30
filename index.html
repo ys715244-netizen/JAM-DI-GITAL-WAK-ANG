@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital Minimalis</title>
+    <style>
+        /* Gaya Tampilan (CSS) */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111; /* Warna latar belakang gelap */
+            font-family: 'Courier New', Courier, monospace; /* Font bergaya digital */
+            margin: 0;
+        }
+
+        .jam-wadah {
+            background-color: #222;
+            padding: 30px 60px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+            border: 2px solid #00ffcc;
+        }
+
+        #jam {
+            font-size: 5rem;
+            color: #00ffcc; /* Warna hijau neon digital */
+            text-shadow: 0 0 10px #00ffcc;
+            letter-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Struktur Tampilan (HTML) -->
+    <div class="jam-wadah">
+        <div id="jam">00:00:00</div>
+    </div>
+
+    <!-- Skrip Logika (JavaScript) -->
+    <script>
+        function perbaruiJam() {
+            const sekarang = new Date(); // Mengambil waktu saat ini
+            
+            let jam = sekarang.getHours();
+            let menit = sekarang.getMinutes();
+            let detik = sekarang.getSeconds();
+
+            // Menambahkan angka '0' di depan jika angka di bawah 10 (contoh: 09:05:03)
+            jam = jam < 10 ? '0' + jam : jam;
+            menit = menit < 10 ? '0' + menit : menit;
+            detik = detik < 10 ? '0' + detik : detik;
+
+            // Menggabungkan waktu menjadi format Jam:Menit:Detik
+            const formatWaktu = jam + ':' + menit + ':' + detik;
+
+            // Memasukkan hasil waktu ke dalam elemen HTML dengan id="jam"
+            document.getElementById('jam').innerText = formatWaktu;
+        }
+
+        // Menjalankan fungsi perbaruiJam setiap 1000 milidetik (1 detik)
+        setInterval(perbaruiJam, 1000);
+
+        // Jalankan fungsi sekali di awal agar jam langsung muncul tanpa menunggu 1 detik pertama
+        perbaruiJam();
+    </script>
+
+</body>
+</html>
